@@ -1,5 +1,7 @@
 # Proof that R(C₄, K₁,₄₆) = 54
 
+This proof is formalised in [`lean/Erdos552N46.lean`](lean/Erdos552N46.lean).
+
 R(C₄, K₁,ₙ) is the least N such that every graph G on N vertices contains a 4-cycle or its complement contains K₁,ₙ.
 Subgraphs need not be induced. "C₄-free" means that no two distinct vertices have two common neighbours.
 

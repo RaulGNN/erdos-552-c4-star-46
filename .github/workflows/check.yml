@@ -1,0 +1,27 @@
+name: check
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+      - name: Axioms
+        working-directory: lean
+        run: |
+          printf 'import Erdos552N46\n#print axioms Erdos552N46.graphRamsey_cycleFour_star46\n' > /tmp/ax.lean
+          lake env lean /tmp/ax.lean | tee /tmp/ax.txt
+          grep -qF "depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/ax.txt
+  graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - run: python3 verify/check.py witness/g53.txt 53 7 | tee out.txt && grep -qx VALID out.txt
+      - run: gcc -O2 -w -o check verify/check.c && ./check witness/g53.txt | tee out2.txt && grep -q "VERDICT PASS" out2.txt

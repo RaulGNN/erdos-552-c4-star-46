@@ -8,6 +8,7 @@
 - The graph is explicit: [`witness/g53.txt`](witness/g53.txt) (187 edges, 50 vertices of degree 7, 3 of degree 8).
   A symmetric description that fits in one table is in [`PROOF.md`](PROOF.md).
 - The upper bound is a two-line count, also in [`PROOF.md`](PROOF.md). Only the lower bound uses the graph.
+- The theorem is formalised in Lean 4 with Mathlib: [`lean/Erdos552N46.lean`](lean/Erdos552N46.lean).
 
 ## Check it
 
@@ -18,6 +19,25 @@ gcc -O2 -o check verify/check.c && ./check witness/g53.txt   # separately writte
 
 `python3 verify/iso.py witness/g53.txt witness/g53_*.txt` computes the automorphism group (order 3) and confirms that
 all the files describe the same graph.
+
+## Lean proof
+
+```lean
+theorem Erdos552N46.graphRamsey_cycleFour_star46 :
+    graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 1) (Fin 46)) = 54
+```
+
+`SimpleGraph.graphRamsey` is copied verbatim from
+[formal-conjectures](https://github.com/google-deepmind/formal-conjectures), which uses it to state Problem #552. The edge
+list in the Lean file is the one in `witness/g53.txt`. Both bounds are proved in the file, without citing Parsons.
+
+```
+cd lean && lake exe cache get && lake build      # Lean 4.35.0, Mathlib v4.35.0
+```
+
+There is no `sorry` and no `native_decide`: the finite checks run in the Lean kernel (`decide +kernel`), and
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. The compiled proof was also accepted by
+`leanchecker` and, after export, by the independent type checker `nanoda`.
 
 ## What was known
 
@@ -72,11 +92,12 @@ In our calibration `sa` with these settings succeeded in 2 of 6 runs of 170 s, a
 
 ## Use of AI
 
-The search programs, the proof text and the checks were produced by Claude (Opus 5.6, Anthropic) running in Claude Code,
+The search programs, the proof text, the Lean proof and the checks were produced by Claude (Opus 5.6, Anthropic) running in Claude Code,
 under the author's direction. A second Claude instance, given no opinion on whether the claim was right, reviewed the
-result and the text in two rounds and wrote `verify/check.c` from scratch. No human expert has refereed it. The certificate is the edge list, which
+result and the text in two rounds, before the Lean proof was added, and wrote `verify/check.c` from scratch. No human expert has refereed it. The certificate is the edge list, which
 anyone can check with a few lines of code.
 
 ## Licence
 
-Code: MIT. Text and data: CC BY 4.0.
+Code: MIT, except the definition of `graphRamsey` in the Lean file, which is from formal-conjectures (Apache 2.0).
+Text and data: CC BY 4.0.
