@@ -1,0 +1,2 @@
+# numpy is the only dependency of verify/check.py
+numpy
