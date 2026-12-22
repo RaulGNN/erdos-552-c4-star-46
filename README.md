@@ -3,6 +3,8 @@
 **Raul Gonzalez-Nicolas**, December 2026. One small value, new to our knowledge, for Erdős Problems
 [#552](https://www.erdosproblems.com/552) and [#85](https://www.erdosproblems.com/85).
 
+Archived at Zenodo: [10.5281/zenodo.25507798](https://doi.org/10.5281/zenodo.25507798). Please cite that DOI.
+
 **Theorem.** There is a graph on 53 vertices with minimum degree 7 and no 4-cycle. Hence R(C₄, K₁,₄₆) = 54.
 
 - The graph is explicit: [`witness/g53.txt`](witness/g53.txt) (187 edges, 50 vertices of degree 7, 3 of degree 8).
